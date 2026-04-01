@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lirio Minimalista</title>
+    <style>
+    /* ===== Estilo global ===== */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: url(https://media.istockphoto.com/id/1175038168/es/foto/fondo-rosa.jpg?b=1&s=612x612&w=0&k=20&c=I6PAixhpjq0l_CEWN-t6rcIu_HBpJYKHgu1VBhVP4p4=) center/cover no-repeat fixed;
+        
+        overflow: hidden;
+    }
+
+    .container {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* ===== Botón principal ===== */
+    .magic-btn {
+        width: 120px;
+        height: 120px;
+        border: none;
+        border-radius: 30px;
+        background: white;
+        color: #555;
+        font-size: 3rem;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        z-index: 2;
+    }
+
+    .magic-btn:hover,
+    .magic-btn:active {
+        transform: scale(1.06);
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .magic-btn.hide {
+        opacity: 0;
+        transform: scale(0.8);
+        pointer-events: none;
+        transition: all 0.5s ease;
+    }
+
+    /* ===== Destello mágico ===== */
+    .sparkle {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #ffffff 0%, #d9ffe5 60%, transparent 100%);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .sparkle.animate {
+        animation: burst 0.9s ease-out forwards;
+    }
+
+    @keyframes burst {
+        0% {
+        transform: scale(0.5);
+        opacity: 1;
+        }
+        100% {
+        transform: scale(10);
+        opacity: 0;
+        }
+    }
+
+    /* ===== Flor ===== */
+    .flower {
+        position: absolute;
+        width: clamp(180px, 28vw, 320px);
+        height: auto;
+        opacity: 0;
+        transform: scale(0.5);
+        transition: opacity 1s ease, transform 1s ease;
+        object-fit: contain;
+        filter: drop-shadow(0 0 10px rgba(255,255,255,0.8));
+        pointer-events: none;
+    }
+
+    .flower.show {
+        opacity: 1;
+        transform: scale(1);
+        animation: floatGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes floatGlow {
+        0%, 100% {
+        transform: translateY(0) scale(1);
+        filter: drop-shadow(0 0 8px rgba(255,255,255,0.7));
+        }
+        50% {
+        transform: translateY(-8px) scale(1.02);
+        filter: drop-shadow(0 0 14px rgba(220,255,220,0.9));
+        }
+    }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <!-- Botón central -->
+    <button class="magic-btn" id="magicBtn">3</button>
+
+    <!-- Destello -->
+    <div class="sparkle" id="sparkle"></div>
+
+    <!-- Flor de lirio (símbolo floral elegante) -->
+    <img src="https://st3.depositphotos.com/4379277/13240/i/450/depositphotos_132408218-stock-illustration-pink-lily-flowers-isolated-on.jpg" class="flower" id="flower" alt="Flor de lirio" />
+    </div>
+
+    <script>
+    // Elementos principales
+    const btn = document.getElementById('magicBtn');
+    const sparkle = document.getElementById('sparkle');
+    const flower = document.getElementById('flower');
+
+    // Evento principal del botón
+    btn.addEventListener('click', () => {
+      // Oculta el botón suavemente
+        btn.classList.add('hide');
+
+      // Activa el destello mágico
+        sparkle.classList.add('animate');
+
+      // Después del destello, aparece la flor
+        setTimeout(() => {
+        flower.classList.add('show');
+        }, 700);
+    });
+    </script>
+</body>
+</html>
